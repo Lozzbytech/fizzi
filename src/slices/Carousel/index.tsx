@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Content } from "@prismicio/client";
-import { PrismicText, SliceComponentProps } from "@prismicio/react";
+import { SliceComponentProps } from "@prismicio/react";
 import { Center, Environment, View } from "@react-three/drei";
 import { useEffect, useRef, useState } from "react";
 import { Group } from "three";
@@ -11,6 +11,7 @@ import gsap from "gsap";
 import FloatingCan from "@/components/FloatingCan";
 import { SodaCanProps } from "@/components/SodaCan";
 import { WavyCircles } from "./WavyCircles";
+import { content } from "@/content";
 
 const SPINS_ON_CHANGE = 8;
 const FLAVORS: {
@@ -18,15 +19,15 @@ const FLAVORS: {
   color: string;
   name: string;
 }[] = [
-  { flavor: "blackCherry", color: "#710523", name: "Black Cherry" },
-  { flavor: "grape", color: "#572981", name: "Grape Goodness" },
-  { flavor: "lemonLime", color: "#164405", name: "Lemon Lime" },
+  { flavor: "blackCherry", color: "#8C5A2B", name: "Classic Latte" },
+  { flavor: "grape", color: "#2E5E3A", name: "Irish Cream" },
+  { flavor: "lemonLime", color: "#6B3B2C", name: "Rich Mocha" },
   {
     flavor: "strawberryLemonade",
-    color: "#690B3D",
-    name: "Strawberry Lemonade",
+    color: "#4A3423",
+    name: "Vanilla Cold Brew",
   },
-  { flavor: "watermelon", color: "#4B7002", name: "Watermelon Crush" },
+  { flavor: "watermelon", color: "#B5732E", name: "Caramel Macchiato" },
 ];
 
 /**
@@ -151,12 +152,12 @@ const Carousel = ({ slice }: CarouselProps) => {
       data-slice-variation={slice.variation}
       className="carousel relative grid h-screen touch-pan-y grid-rows-[auto,4fr,auto] justify-center overflow-hidden bg-white py-12 text-white"
     >
-      <div className="background pointer-events-none absolute inset-0 bg-[#710523] opacity-50" />
+      <div className="background pointer-events-none absolute inset-0 bg-[#8C5A2B] opacity-50" />
 
-      <WavyCircles className="absolute left-1/2 top-1/2 h-[120vmin] -translate-x-1/2 -translate-y-1/2 text-[#710523]" />
+      <WavyCircles className="absolute left-1/2 top-1/2 h-[120vmin] -translate-x-1/2 -translate-y-1/2 text-[#8C5A2B]" />
 
       <h2 className="relative text-center text-5xl font-bold">
-        <PrismicText field={slice.primary.heading} />
+        {content.carousel.heading}
       </h2>
 
       <div className="flex items-center justify-center">

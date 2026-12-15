@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={alpino.variable}>
-      <body className="overflow-x-hidden bg-yellow-300">
+      <body className="overflow-x-hidden bg-[#F6EEE1]">
         <Header />
         <main>
           {children}

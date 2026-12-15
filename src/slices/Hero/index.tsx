@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { asText, Content } from "@prismicio/client";
+import { Content } from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
-import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
+import { SliceComponentProps } from "@prismicio/react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,6 +16,7 @@ import Scene from "./Scene";
 import { Bubbles } from "./Bubbles";
 import { useStore } from "@/hooks/useStore";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { content } from "@/content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -73,10 +74,10 @@ const Hero = ({ slice }: HeroProps) => {
         .fromTo(
           "body",
           {
-            backgroundColor: "#FDE047",
+            backgroundColor: "#F6EEE1",
           },
           {
-            backgroundColor: "#D9F99D",
+            backgroundColor: "#EAD9C0",
             overwrite: "auto",
           },
           1,
@@ -114,19 +115,19 @@ const Hero = ({ slice }: HeroProps) => {
       <div className="grid">
         <div className="relative z-[60] grid h-screen place-items-center">
           <div className="grid auto-rows-min place-items-center text-center">
-            <h1 className="hero-header text-7xl font-black uppercase leading-[.8] text-orange-500 md:text-[9rem] lg:text-[13rem]">
+            <h1 className="hero-header text-7xl font-black uppercase leading-[.8] text-[#3B2A22] md:text-[9rem] lg:text-[13rem]">
               <TextSplitter
-                text={asText(slice.primary.heading)}
+                text={content.hero.heading}
                 wordDisplayStyle="block"
                 className="hero-header-word"
               />
             </h1>
-            <div className="hero-subheading mt-12 text-5xl font-semibold text-sky-950 lg:text-6xl">
-              <PrismicRichText field={slice.primary.subheading} />
+            <div className="hero-subheading mt-12 text-5xl font-semibold text-[#3B2A22] lg:text-6xl">
+              {content.hero.subheading}
             </div>
             <Button
-              buttonLink={slice.primary.button_link}
-              buttonText={slice.primary.button_text}
+              href={content.hero.buttonHref}
+              text={content.hero.buttonText}
               className="hero-button mt-12"
             />
           </div>
@@ -138,11 +139,11 @@ const Hero = ({ slice }: HeroProps) => {
             field={slice.primary.cans_image}
           />
           <div>
-            <h2 className="text-side-heading text-balance text-6xl font-black uppercase text-sky-950 lg:text-8xl">
-              <TextSplitter text={asText(slice.primary.second_heading)} />
+            <h2 className="text-side-heading text-balance text-6xl font-black uppercase text-[#3B2A22] lg:text-8xl">
+              <TextSplitter text={content.hero.secondHeading} />
             </h2>
-            <div className="text-side-body mt-4 max-w-xl text-balance text-xl font-normal text-sky-950">
-              <PrismicRichText field={slice.primary.second_body} />
+            <div className="text-side-body mt-4 max-w-xl text-balance text-xl font-normal text-[#3B2A22]">
+              {content.hero.secondBody}
             </div>
           </div>
         </div>

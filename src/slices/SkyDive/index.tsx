@@ -7,6 +7,7 @@ import { SliceComponentProps } from "@prismicio/react";
 import { Bounded } from "@/components/Bounded";
 import Scene from "./Scene";
 import { View } from "@react-three/drei";
+import { content } from "@/content";
 /**
  * Props for `SkyDive`.
  */
@@ -22,11 +23,11 @@ const SkyDive = ({ slice }: SkyDiveProps) => {
       data-slice-variation={slice.variation}
       className="skydive h-screen"
     >
-      <h2 className="sr-only">{slice.primary.sentence}</h2>
+      <h2 className="sr-only">{content.skyDive.sentence}</h2>
       <View className="h-screen w-screen">
         <Scene
-          flavor={slice.primary.flavor}
-          sentence={slice.primary.sentence}
+          flavor={content.skyDive.flavor}
+          sentence={content.skyDive.sentence}
         />
       </View>
     </Bounded>

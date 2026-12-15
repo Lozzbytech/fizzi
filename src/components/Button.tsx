@@ -1,23 +1,21 @@
-import { LinkField } from "@prismicio/client";
-import { PrismicNextLink } from "@prismicio/next";
 import clsx from "clsx";
 
 type Props = {
-  buttonLink: LinkField;
-  buttonText: string | null;
+  href: string;
+  text: string;
   className?: string;
 };
 
-export default function Button({ buttonLink, buttonText, className }: Props) {
+export default function Button({ href, text, className }: Props) {
   return (
-    <PrismicNextLink
+    <a
+      href={href}
       className={clsx(
-        "rounded-xl bg-orange-600 px-5 py-4 text-center text-xl font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-orange-700 md:text-2xl",
+        "rounded-xl bg-[#8C5A2B] px-5 py-4 text-center text-xl font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-[#6F4A2F] md:text-2xl",
         className,
       )}
-      field={buttonLink}
     >
-      {buttonText}
-    </PrismicNextLink>
+      {text}
+    </a>
   );
 }

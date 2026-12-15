@@ -29,7 +29,7 @@ export default function Scene({}: Props) {
   const flavorIndexRef = useRef(0);
   const isDesktop = useMediaQuery("(min-width: 768px)", true);
 
-  const bgColors = ["#FFA6B5", "#E9CFF6", "#CBEF9A"];
+  const bgColors = ["#EFE1CC", "#E3CDA9", "#D6B98C"];
 
   useGSAP(
     () => {
