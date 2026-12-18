@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { asText, filter } from "@prismicio/client";
+import { filter } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
+import { seo } from "@/content";
 
 type Params = { uid: string };
 
@@ -18,21 +19,29 @@ export default async function Page({ params }: { params: Promise<Params> }) {
   return <SliceZone slices={page.data.slices} components={components} />;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<Params>;
-}): Promise<Metadata> {
-  const { uid } = await params;
-  const client = createClient();
-  const page = await client.getByUID("page", uid).catch(() => notFound());
-
+export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: asText(page.data.title),
-    description: page.data.meta_description,
+    title: seo.title,
+    description: seo.description,
     openGraph: {
-      title: page.data.meta_title ?? undefined,
-      images: [{ url: page.data.meta_image.url ?? "" }],
+      title: seo.title,
+      description: seo.description,
+      siteName: seo.siteName,
+      type: "website",
+      images: [
+        {
+          url: seo.ogImage,
+          width: 2560,
+          height: 1440,
+          alt: seo.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [seo.ogImage],
     },
   };
 }

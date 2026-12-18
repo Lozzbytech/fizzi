@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 
+import type { Metadata } from "next";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
 
@@ -14,6 +15,12 @@ const alpino = localFont({
   weight: "100 900",
   variable: "--font-alpino",
 });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.RENDER_EXTERNAL_URL ?? "http://localhost:3000",
+  ),
+};
 
 export default function RootLayout({
   children,

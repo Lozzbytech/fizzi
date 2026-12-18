@@ -1,10 +1,10 @@
 import { type Metadata } from "next";
 
-import { asText } from "@prismicio/client";
 import { SliceZone } from "@prismicio/react";
 
 import { createClient } from "@/prismicio";
 import { components } from "@/slices";
+import { seo } from "@/content";
 
 export default async function Home() {
   const client = createClient();
@@ -15,15 +15,28 @@ export default async function Home() {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const client = createClient();
-  const home = await client.getByUID("page", "home");
-
   return {
-    title: asText(home.data.title),
-    description: home.data.meta_description,
+    title: seo.title,
+    description: seo.description,
     openGraph: {
-      title: home.data.meta_title ?? undefined,
-      images: [{ url: home.data.meta_image.url ?? "" }],
+      title: seo.title,
+      description: seo.description,
+      siteName: seo.siteName,
+      type: "website",
+      images: [
+        {
+          url: seo.ogImage,
+          width: 2560,
+          height: 1440,
+          alt: seo.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: seo.description,
+      images: [seo.ogImage],
     },
   };
 }

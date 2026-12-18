@@ -1,6 +1,17 @@
 import { SodaCanProps } from "@/components/SodaCan";
 
 /**
+ * Site-wide SEO / link-preview metadata, edited in code.
+ */
+export const seo = {
+  title: "Nescafé Iced Coffee — Ready to Drink",
+  description:
+    "Boldly start your day with ready-to-drink Nescafé iced coffee. Crafted with 100% Arabica beans and smooth milk.",
+  ogImage: "/og/banner.jpg",
+  siteName: "Nescafé",
+};
+
+/**
  * All site copy lives here so the wording can be edited in code
  * instead of the Prismic CMS.
  */
