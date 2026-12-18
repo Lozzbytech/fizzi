@@ -2,15 +2,15 @@
 
 import React from "react";
 import { Content } from "@prismicio/client";
-import { PrismicNextImage } from "@prismicio/next";
 import { SliceComponentProps } from "@prismicio/react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { View } from "@react-three/drei";
+import { Center, View } from "@react-three/drei";
 
 import { Bounded } from "@/components/Bounded";
 import Button from "@/components/Button";
+import CanCluster from "./CanCluster";
 import { TextSplitter } from "@/components/TextSplitter";
 import Scene from "./Scene";
 import { Bubbles } from "./Bubbles";
@@ -134,10 +134,11 @@ const Hero = ({ slice }: HeroProps) => {
         </div>
 
         <div className="text-side relative z-[80] grid h-screen items-center gap-4 md:grid-cols-2">
-          <PrismicNextImage
-            className="w-full md:hidden"
-            field={slice.primary.cans_image}
-          />
+          <View className="h-[42vh] w-full md:hidden">
+            <Center position={[0, 0, 0]}>
+              <CanCluster />
+            </Center>
+          </View>
           <div>
             <h2 className="text-side-heading text-balance text-6xl font-black uppercase text-[#3B2A22] lg:text-8xl">
               <TextSplitter text={content.hero.secondHeading} />

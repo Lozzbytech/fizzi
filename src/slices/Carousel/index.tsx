@@ -187,6 +187,44 @@ const Carousel = ({ slice }: CarouselProps) => {
           <p>{FLAVORS[currentFlavorIndex].name}</p>
         </div>
       </div>
+
+      <button
+        type="button"
+        aria-label="Previous flavour"
+        onClick={() => changeFlavor(currentFlavorIndex - 1)}
+        className="absolute left-4 top-1/2 z-40 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/50 md:left-8 md:h-14 md:w-14"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-6 w-6 md:h-7 md:w-7"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        aria-label="Next flavour"
+        onClick={() => changeFlavor(currentFlavorIndex + 1)}
+        className="absolute right-4 top-1/2 z-40 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-black/30 text-white backdrop-blur-sm transition-colors hover:bg-black/50 md:right-8 md:h-14 md:w-14"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-6 w-6 md:h-7 md:w-7"
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
     </section>
   );
 };
